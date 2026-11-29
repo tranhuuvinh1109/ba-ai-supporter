@@ -20,6 +20,8 @@ import {
 } from 'lucide-react';
 import { AiCharacter } from '@/components/AiCharacter';
 import { ThemeToggle } from '@/components/ThemeToggle';
+import { UserGuideSection } from '@/components/UserGuideSection';
+import { Toast, ToastMessage } from '@/components/Toast';
 
 const TYPEWRITER_PHRASES = [
   'Soạn thảo URD chuẩn Mục A → F chỉ trong 3 phút ⚡',
@@ -38,6 +40,25 @@ const MASCOT_MESSAGES = [
 ];
 
 export default function HomePage() {
+  // Toast notifications state
+  const [toasts, setToasts] = useState<ToastMessage[]>([]);
+
+  const addToast = (
+    title: string,
+    message?: string,
+    type: 'success' | 'info' | 'warning' = 'success'
+  ) => {
+    const id = `toast-${Date.now()}-${Math.random()}`;
+    setToasts((prev) => [...prev, { id, title, message, type }]);
+    setTimeout(() => {
+      setToasts((prev) => prev.filter((t) => t.id !== id));
+    }, 3500);
+  };
+
+  const dismissToast = (id: string) => {
+    setToasts((prev) => prev.filter((t) => t.id !== id));
+  };
+
   // Typewriter effect state
   const [phraseIndex, setPhraseIndex] = useState(0);
   const [currentText, setCurrentText] = useState('');
@@ -267,10 +288,11 @@ export default function HomePage() {
                     </code>
                   </div>
                   <a
-                    href="#skill-create-link"
-                    title="Đính link skill sau"
-                    className="text-sky-600 dark:text-sky-400 hover:text-sky-800 dark:hover:text-sky-200 transition"
+                    href="#guide"
+                    title="Xem hướng dẫn và tải skill vnpt-urd-docx"
+                    className="inline-flex items-center gap-1 text-sky-600 dark:text-sky-400 hover:text-sky-800 dark:hover:text-sky-200 transition font-medium"
                   >
+                    <span>Xem Skill</span>
                     <ExternalLink className="w-3.5 h-3.5" />
                   </a>
                 </div>
@@ -335,10 +357,11 @@ export default function HomePage() {
                     </code>
                   </div>
                   <a
-                    href="#skill-review-link"
-                    title="Đính link skill sau"
-                    className="text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-200 transition"
+                    href="#guide"
+                    title="Xem hướng dẫn và tải skill vnpt-urd-reviewer"
+                    className="inline-flex items-center gap-1 text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-200 transition font-medium"
                   >
+                    <span>Xem Skill</span>
                     <ExternalLink className="w-3.5 h-3.5" />
                   </a>
                 </div>
@@ -373,62 +396,9 @@ export default function HomePage() {
         </section>
 
         {/* ============================================================== */}
-        {/* 3. WORKFLOW GUIDE: HOW IT WORKS                                */}
+        {/* 3. WORKFLOW GUIDE: TÍCH HỢP SKILL VÀ THỰC THI VỚI AI AGENTS    */}
         {/* ============================================================== */}
-        <section id="guide" className="space-y-8 max-w-5xl mx-auto pt-6 border-t border-slate-200/80 dark:border-slate-800">
-          <div className="text-center space-y-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-300 bg-sky-50 dark:bg-sky-950/70 border border-sky-200/60 dark:border-sky-800 px-2.5 py-1 rounded-md">
-              Quy trình làm việc chuẩn
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
-              Quy trình Cộng tác Giữa BA và AI Agents
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-xl mx-auto">
-              Chu trình khép kín đảm bảo tài liệu URD vừa nhanh chóng, vừa đạt chuẩn chất lượng kỹ thuật cao nhất của VNPT-IT-DTC.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {/* Step 1 */}
-            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-6 space-y-3 shadow-xs hover:border-sky-300 dark:hover:border-sky-600 transition">
-              <div className="w-10 h-10 rounded-xl bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300 font-bold flex items-center justify-center text-sm shadow-xs border border-sky-200/60 dark:border-sky-800">
-                01
-              </div>
-              <h3 className="text-base font-bold text-slate-900 dark:text-white">
-                Soạn thảo có cấu trúc
-              </h3>
-              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                Truy cập <Link href="/create-docs" className="text-sky-600 dark:text-sky-400 font-semibold underline">/create-docs</Link>. Điền thông tin vào cây mục lục Mục A → F. Bấm &quot;Kiểm tra URD&quot; để đảm bảo không sót thông tin quan trọng.
-              </p>
-            </div>
-
-            {/* Step 2 */}
-            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-6 space-y-3 shadow-xs hover:border-blue-300 dark:hover:border-blue-600 transition">
-              <div className="w-10 h-10 rounded-xl bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300 font-bold flex items-center justify-center text-sm shadow-xs border border-blue-200/60 dark:border-blue-800">
-                02
-              </div>
-              <h3 className="text-base font-bold text-slate-900 dark:text-white">
-                Sinh File .docx Với AI
-              </h3>
-              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                Sao chép Prompt đã sinh và gửi cho AI (Claude, Antigravity, GPT) có trang bị skill <code className="font-mono text-sky-700 dark:text-sky-300 font-semibold">vnpt-urd-docx</code> để nhận file tài liệu hoàn chỉnh.
-              </p>
-            </div>
-
-            {/* Step 3 */}
-            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-6 space-y-3 shadow-xs hover:border-indigo-300 dark:hover:border-indigo-600 transition">
-              <div className="w-10 h-10 rounded-xl bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-bold flex items-center justify-center text-sm shadow-xs border border-indigo-200/60 dark:border-indigo-800">
-                03
-              </div>
-              <h3 className="text-base font-bold text-slate-900 dark:text-white">
-                Thẩm định & Phê duyệt Sửa đổi
-              </h3>
-              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                Truy cập <Link href="/review-docs" className="text-indigo-600 dark:text-indigo-400 font-semibold underline">/review-docs</Link>. Gửi prompt kết hợp skill <code className="font-mono text-indigo-700 dark:text-indigo-300 font-semibold">vnpt-urd-reviewer</code> để rà soát lỗi và nhận danh sách mã đề xuất S1, S2...
-              </p>
-            </div>
-          </div>
-        </section>
+        <UserGuideSection onShowToast={addToast} />
 
         {/* ============================================================== */}
         {/* 4. VNPT URD SECTIONS COVERAGE TABLE                            */}
@@ -535,6 +505,9 @@ export default function HomePage() {
           </div>
         </div>
       </footer>
+
+      {/* Toast Notification Container */}
+      <Toast toasts={toasts} onDismiss={dismissToast} />
     </div>
   );
 }

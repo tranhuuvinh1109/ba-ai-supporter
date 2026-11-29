@@ -179,13 +179,13 @@ ${reqText}`;
               <code className="font-bold font-mono text-indigo-950 dark:text-indigo-200 bg-indigo-100/90 dark:bg-slate-900 px-1.5 py-0.5 rounded border border-indigo-200/60 dark:border-indigo-800">
                 vnpt-urd-reviewer
               </code>
-              <a
-                href="#skill-link-placeholder"
-                title="Đính link skill sau"
+              <Link
+                href="/#guide"
+                title="Xem hướng dẫn và tải skill vnpt-urd-reviewer"
                 className="text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-200 transition"
               >
                 <ExternalLink className="w-3 h-3" />
-              </a>
+              </Link>
             </div>
 
             <span className="text-[11px] text-slate-500 dark:text-slate-400 hidden md:inline">
